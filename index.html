@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riset Creator Affiliate — Juli 2026</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --surface:#ffffff; --ink:#0f172a; --muted:#64748b; --faint:#94a3b8;
+    --line:#e6eaf2; --brand:#2563eb; --brand-soft:#eef3ff; --green:#0f9d76; --green-soft:#e7f7f1;
+    --amber:#b45309; --amber-soft:#fef3e2; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+
+  /* Header */
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--brand);text-transform:uppercase}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.6px;margin-top:6px}
+  .sub{color:var(--muted);font-size:15px;margin-top:8px;max-width:640px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .f{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;
+    font-size:12.5px;color:#475569;box-shadow:var(--shadow)}
+  .f b{color:var(--ink);font-weight:600}
+
+  /* KPI strip */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi .l{font-size:12px;color:var(--muted);font-weight:500}
+  .kpi .v{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-top:4px}
+  .kpi .v span{font-size:13px;font-weight:600;color:var(--green);margin-left:2px}
+
+  /* Section */
+  .section{margin-top:40px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .sec-head .n{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+    border-radius:7px;padding:4px 9px}
+  .sec-head h2{font-size:21px;font-weight:800;letter-spacing:-.3px}
+  .sec-head .cat{margin-left:auto;font-size:12px;color:var(--faint);font-weight:500}
+  .badge-rising{background:var(--green-soft);color:var(--green);font-weight:700;font-size:11.5px;
+    padding:3px 10px;border-radius:999px;margin-left:8px}
+  .sec-desc{color:var(--muted);font-size:14px;margin:8px 0 18px;max-width:760px}
+  .sec-desc em{color:var(--ink);font-style:normal;font-weight:600}
+
+  /* Grid of creator cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 18px 40px -16px rgba(15,23,42,.22)}
+  .c-head{padding:16px 18px 14px}
+  .c-rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+    border-radius:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-bottom:10px}
+  .c-handle{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .c-name{font-size:12px;color:var(--muted);margin-top:1px}
+  .c-rev{margin-top:12px;display:flex;align-items:baseline;gap:8px}
+  .c-rev .amt{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--green)}
+  .c-rev .per{font-size:11.5px;color:var(--faint)}
+
+  .c-stats{padding:0 18px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{background:var(--bg);border-radius:9px;padding:8px 10px}
+  .stat .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+  .stat .val{font-size:13px;font-weight:700;margin-top:1px}
+
+  .c-why{padding:0 18px 14px}
+  .c-why .why-lbl{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--brand);display:block;margin-bottom:4px}
+  .c-why p{font-size:13px;color:#334155}
+
+  .c-prods{margin-top:auto;border-top:1px solid var(--line);background:#fbfcfe;padding:14px 18px}
+  .c-prods .p-lbl{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .prod{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;font-size:12.5px;border-bottom:1px dashed var(--line)}
+  .prod:last-child{border-bottom:none}
+  .prod .pl{color:#334155}
+  .prod .pl .rk{color:var(--faint);font-weight:700;margin-right:6px}
+  .prod .pr{color:var(--green);font-weight:700;white-space:nowrap}
+  .hero-tag{display:inline-block;font-size:9.5px;font-weight:700;background:var(--amber-soft);color:var(--amber);
+    padding:1px 6px;border-radius:5px;margin-top:3px;letter-spacing:.2px}
+
+  /* Insight + Action */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:34px;overflow:hidden}
+  .panel .p-top{padding:18px 22px 6px}
+  .panel h3{font-size:16px;font-weight:800}
+  .panel .p-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .findings{padding:8px 22px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .finding{display:flex;gap:12px;padding:12px 0}
+  .finding .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);margin-top:6px;flex:none}
+  .finding p{font-size:13.5px;color:#334155}
+  .finding p b{color:var(--ink)}
+
+  .action{border-top:1px solid var(--line);background:linear-gradient(180deg,#f8fbff,#ffffff)}
+  .action .p-top{padding:18px 22px 6px}
+  .steps{padding:6px 22px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .step{background:var(--brand-soft);border:1px solid #dbe6ff;border-radius:12px;padding:14px 16px}
+  .step .sn{font-size:12px;font-weight:800;color:var(--brand)}
+  .step p{font-size:13.5px;color:#1e293b;margin-top:4px}
+  .step p b{color:var(--ink)}
+
+  footer{color:var(--faint);font-size:12px;text-align:center;margin-top:34px;line-height:1.7}
+
+  /* Tablet */
+  @media(max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+    .findings,.steps{grid-template-columns:1fr}
+  }
+  /* Mobile */
+  @media(max-width:640px){
+    .wrap{padding:26px 16px 60px}
+    h1{font-size:23px;letter-spacing:-.4px}
+    .sub{font-size:14px}
+    .filters{gap:6px}
+    .f{font-size:11.5px;padding:6px 10px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}
+    .kpi{padding:13px 14px;border-radius:12px}
+    .kpi .v{font-size:19px}
+    .section{margin-top:30px}
+    .sec-head{flex-wrap:wrap;gap:8px}
+    .sec-head h2{font-size:19px}
+    .sec-head .cat{margin-left:0;flex-basis:100%;order:3}
+    .badge-rising{margin-left:0}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .card{border-radius:14px}
+    .c-head{padding:15px 16px 13px}
+    .c-rev .amt{font-size:22px}
+    .c-stats{padding:0 16px 12px;gap:8px}
+    .c-why,.c-prods{padding-left:16px;padding-right:16px}
+    .panel{border-radius:14px;margin-top:26px}
+    .findings,.steps{padding-left:16px;padding-right:16px}
+    .step{padding:13px 14px}
+    .prod .pl{font-size:12px}
+  }
+  /* Small phones */
+  @media(max-width:380px){
+    .kpis{grid-template-columns:1fr}
+    .c-stats{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="eyebrow">Kalodata · Affiliate Intelligence</div>
+      <h1>Riset Top Creator Affiliate — Fashion &amp; Kebutuhan Pria</h1>
+      <p class="sub">9 top creator independen di 3 niche, lengkap dengan produk terlaris &amp; alasan traffic-nya naik. Referensi buat nge-benchmark di tengah tren komisi affiliator yang lagi turun.</p>
+    </div>
+  </div>
+  <div class="filters">
+    <div class="f">📍 <b>TikTok Shop Indonesia</b></div>
+    <div class="f">🗓️ Periode <b>26 Jun – 25 Jul 2026</b></div>
+    <div class="f">👤 Tipe akun <b>Mandiri</b> (creator, bukan toko)</div>
+    <div class="f">📊 Sumber <b>Kalodata</b></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">Creator dianalisis</div><div class="v">9</div></div>
+    <div class="kpi"><div class="l">Revenue tertinggi (Fashion)</div><div class="v">Rp2,43M</div></div>
+    <div class="kpi"><div class="l">Niche lagi naik</div><div class="v" style="color:var(--green)">Parfum Pria</div></div>
+    <div class="kpi"><div class="l">AOV parfum vs kaos</div><div class="v">Rp160RB <span>↑ 2–8×</span></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px">Notasi angka Kalodata — <b style="color:var(--ink)">RB</b> ribu · <b style="color:var(--ink)">JT</b> juta · <b style="color:var(--ink)">M</b> miliar. "Pendapatan" = GMV creator di dalam niche selama 30 hari.</p>
+
+  <!-- ===== NICHE 1 ===== -->
+  <div class="section">
+    <div class="sec-head"><span class="n">01</span><h2>Fashion Pria</h2><span class="cat">Kategori: Pakaian &amp; Pakaian Dalam Pria</span></div>
+    <p class="sec-desc">Polanya jelas: yang menang itu <em>spesialis satu sub-produk</em> — kaos distro atau celana — bukan yang jualan serba-ada. Mesin utamanya konten video organik.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">1</span>
+          <div class="c-handle">@fadilatejapratamaa</div>
+          <div class="c-name">fadila teja pratama · 391,2RB followers</div>
+          <div class="c-rev"><span class="amt">Rp2,43M</span><span class="per">/ 30 hari · avg Rp81,75RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video Rp2,39M</div></div>
+          <div class="stat"><div class="k">Tontonan video</div><div class="val">39,63JT</div></div>
+          <div class="stat"><div class="k">Produk / 30hr</div><div class="val">505</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cewek · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Mesin konten paling rajin — 505 produk dirotasi dalam 30 hari. Main volume + harga terjangkau (kaos distro), jadi peluang satu video "nyangkut" lebih besar. Hampir nol dari live.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>Escaperfect T-shirt Rise Above Black Kaos Pria<br><span class="hero-tag">HERO · 3,76RB terjual</span></span><span class="pr">Rp243JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>Screamous Kaos T-Shirt Regular Danbowl Zack</span><span class="pr">Rp168JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>GABUT Paket Bundling 3pcs Kaos Distro Unisex</span><span class="pr">Rp164JT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">2</span>
+          <div class="c-handle">@fit.daddie</div>
+          <div class="c-name">Panji Law · 832,6RB followers</div>
+          <div class="c-rev"><span class="amt">Rp2,22M</span><span class="per">/ 30 hari · avg Rp86,07RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video + Live</div></div>
+          <div class="stat"><div class="k">Tontonan video</div><div class="val">23,47JT</div></div>
+          <div class="stat"><div class="k">Produk / 30hr</div><div class="val">119</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cowok · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Audiens paling nyambung (mayoritas cowok) + fokus tajam di <b>celana pria</b> (formal, ankle, jeans). Video buat reach, live buat closing. Satu hero celana formal ngangkat separuh revenue.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>Celana Panjang Formal Slimfit MOTM<br><span class="hero-tag">HERO · 9,21RB terjual</span></span><span class="pr">Rp1,09M</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>ROXXYQI90 Ankle Pants Pria Premium</span><span class="pr">Rp177JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>Celana Jeans Panjang Pria Standar Straight</span><span class="pr">Rp67,52JT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">3</span>
+          <div class="c-handle">@hendydion</div>
+          <div class="c-name">Hendy Dion Utama · 1JT followers</div>
+          <div class="c-rev"><span class="amt">Rp1,84M</span><span class="per">/ 30 hari · avg Rp99,33RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video (Live Rp0)</div></div>
+          <div class="stat"><div class="k">Tontonan video</div><div class="val">15,74JT</div></div>
+          <div class="stat"><div class="k">Produk / 30hr</div><div class="val">277</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cowok · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>100% organik video (nol live) — bukti konten aja bisa gede. Branding "Support Local Clothing Movement" bikin audiens loyal, main oversize tee &amp; brand lokal. 1 juta followers cowok = pasar ideal.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>BRY Kaos Boxy Tee Tantop Oversize Premium<br><span class="hero-tag">HERO · 2,65RB terjual</span></span><span class="pr">Rp290JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>KPM Apparel Kaos Classic Premium Reguler</span><span class="pr">Rp168JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>Wowon Men Boxer 3pcs Celana Dalam Pria</span><span class="pr">Rp73JT</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== NICHE 2 ===== -->
+  <div class="section">
+    <div class="sec-head"><span class="n">02</span><h2>Grooming &amp; Kebutuhan Pria</h2><span class="cat">Kategori: Perawatan Pria</span></div>
+    <p class="sec-desc"><em>Face wash</em> pria mendominasi, disusul alat cukur. Harga rata-rata murah, jadi kuncinya volume tinggi + satu hero brand yang digenjot terus.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">1</span>
+          <div class="c-handle">@koh.dennies</div>
+          <div class="c-name">Koh Dennies · 1,3JT followers</div>
+          <div class="c-rev"><span class="amt">Rp951JT</span><span class="per">/ 30 hari · avg Rp29,75RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video (Live Rp0)</div></div>
+          <div class="stat"><div class="k">Tontonan video</div><div class="val">13,32JT</div></div>
+          <div class="stat"><div class="k">Produk / 30hr</div><div class="val">643</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cewek · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Ngunci satu hero brand (SOMBONG Men's Care) via video edukasi grooming murah (avg Rp29RB) → gampang impulse. Audiens mayoritas cewek: mereka beli buat pasangan/keluarga.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>SOMBONG 5in1 Face Wash Coffee &amp; Ginseng<br><span class="hero-tag">HERO · 12,79RB terjual</span></span><span class="pr">Rp359JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>[MALL] SOMBONG 5in1 Face Wash Coffee</span><span class="pr">Rp325JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>SOMBONG 5in1 Double Defense Face Wash</span><span class="pr">Rp131JT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">2</span>
+          <div class="c-handle">@richannelvt</div>
+          <div class="c-name">Richannel · 523,3RB followers</div>
+          <div class="c-rev"><span class="amt">Rp405JT</span><span class="per">/ 30 hari · avg Rp110,09RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video (Live Rp0)</div></div>
+          <div class="stat"><div class="k">Tontonan video</div><div class="val">5JT</div></div>
+          <div class="stat"><div class="k">Momentum</div><div class="val">Spike ~11 Juli</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cewek · 35–44</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Fokus <b>alat cukur elektrik ENCHEN</b> — produk yang enak di-demo (before-after). Grafiknya lonjakan tajam ~11 Juli, tanda ada satu video meledak yang narik penjualan sekaligus.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>ENCHEN MS003 Alat Cukur Elektrik<br><span class="hero-tag">HERO · 2,89RB terjual</span></span><span class="pr">Rp356JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>[COD] ENCHEN MS003 Alat Cukur Elektrik</span><span class="pr">Rp24JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>MS Glow For Men Dual Cream 30gr</span><span class="pr">Rp17,80JT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">3</span>
+          <div class="c-handle">@sam__rosi</div>
+          <div class="c-name">sam rosi · 641,1RB followers</div>
+          <div class="c-rev"><span class="amt">Rp289JT</span><span class="per">/ 30 hari · avg Rp20,63RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video + Ads</div></div>
+          <div class="stat"><div class="k">Growth follower</div><div class="val">+19,7RB ↑</div></div>
+          <div class="stat"><div class="k">Produk / 30hr</div><div class="val">86</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cowok · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Jurus <b>bonus</b>: sabun muka + FREE parfum, harga super murah (avg Rp20RB), didorong TikTok Ads. Hasilnya pertumbuhan follower tercepat di niche. Angle "gratisan" = magnet cowok value-hunter.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>(FREE Parfume) Menyou Face Wash CANBE<br><span class="hero-tag">HERO · 10,59RB terjual</span></span><span class="pr">Rp217JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>MENYOU Face Wash 100ml CANBE Handsome</span><span class="pr">Rp42,93JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>Paket Basic S3 (Sabun, serum, sunscreen)</span><span class="pr">Rp16,18JT</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== NICHE 3 ===== -->
+  <div class="section">
+    <div class="sec-head"><span class="n">03</span><h2>Parfum Pria</h2><span class="badge-rising">▲ Green market — lagi naik</span><span class="cat">Kategori: Parfum &gt; Parfum Pria</span></div>
+    <p class="sec-desc">Kenapa "green": grafik pendapatan creator naik-turun bergerigi tinggi (live rutin yang konsisten laku), akun kecil pun bisa revenue gede, dan <em>AOV tinggi ~Rp160RB</em> = komisi per closing jauh lebih gemuk dibanding kaos/sabun murah.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">1</span>
+          <div class="c-handle">@parfumeid_tiktok</div>
+          <div class="c-name">parfumindo · 500RB followers</div>
+          <div class="c-rev"><span class="amt">Rp1,06M</span><span class="per">/ 30 hari · avg Rp165,74RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Live Rp885JT</div></div>
+          <div class="stat"><div class="k">Views live</div><div class="val">4,4JT</div></div>
+          <div class="stat"><div class="k">Growth follower</div><div class="val">+23,7RB ↑</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cowok · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Mesin <b>live-selling parfum</b> — spike harian rapi = live tiap hari yang konsisten laku. Positioning "parfum viral 30 negara, BPOM &amp; Halal", fokus satu brand (LONKOOM). AOV Rp165RB bikin tiap sesi live nilainya gede.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>LONKOOM Parfum Black O Rose O 100ml<br><span class="hero-tag">HERO · 5,44RB terjual</span></span><span class="pr">Rp883JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>LONKOOM Eternal Royal Parfum Pria Maskulin</span><span class="pr">Rp88JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>LONKOOM Eternal Royal 100ml EDT</span><span class="pr">Rp32JT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">2</span>
+          <div class="c-handle">@alvaro.nooir</div>
+          <div class="c-name">Alvaro · 68RB followers</div>
+          <div class="c-rev"><span class="amt">Rp314JT</span><span class="per">/ 30 hari · avg Rp164,85RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Live + Ads</div></div>
+          <div class="stat"><div class="k">Views live</div><div class="val">3,07JT</div></div>
+          <div class="stat"><div class="k">Followers</div><div class="val">Cuma 68RB 🔥</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cowok · lifestyle</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Bukti paling kuat parfum itu "green": akun mini <b>68RB followers</b> tembus Rp314JT — murni dari live intens + ads, bukan jumlah followers. Persona "suka motor &amp; parfum ganteng" nyambung banget sama audiens cowok.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>LONKOOM Parfum Black O Rose O 100ml<br><span class="hero-tag">HERO</span></span><span class="pr">Rp205JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>LONKOOM Eternal Royal Parfum Pria Maskulin</span><span class="pr">Rp41JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>LONKOOM A Wish Gold/Pink/Red Parfum 100ml</span><span class="pr">Rp24JT</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="c-head">
+          <span class="c-rank">3</span>
+          <div class="c-handle">@joyceknf</div>
+          <div class="c-name">Joyce · 4JT followers</div>
+          <div class="c-rev"><span class="amt">Rp298JT</span><span class="per">/ 30 hari · avg Rp60,63RB</span></div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><div class="k">Sumber utama</div><div class="val">Video + Ads</div></div>
+          <div class="stat"><div class="k">Tontonan video</div><div class="val">23,91JT</div></div>
+          <div class="stat"><div class="k">Growth follower</div><div class="val">+100RB ↑</div></div>
+          <div class="stat"><div class="k">Audiens</div><div class="val">Cowok · 25–34</div></div>
+        </div>
+        <div class="c-why"><span class="why-lbl">Kenapa naik</span><p>Model beda: <b>reach video masif</b> (23,9JT views) dari akun mega 4JT. Produk gift-set "isi 6 aroma" harga murah = impulse buy, dibantu TikTok Ads. Audiensnya mayoritas cowok walau creatornya cewek.</p></div>
+        <div class="c-prods">
+          <div class="p-lbl">Top 3 produk terlaris</div>
+          <div class="prod"><span class="pl"><span class="rk">1</span>Lamoza MALE Isi 6 Aroma Parfum Exclusive<br><span class="hero-tag">HERO · 4,28RB terjual</span></span><span class="pr">Rp260JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">2</span>(Special Live Joyce) Isi 6 Parfum Lamoza</span><span class="pr">Rp37JT</span></div>
+          <div class="prod"><span class="pl"><span class="rk">3</span>Khusus Live FAJOS Parfum Pria (dapat 4)</span><span class="pr">Rp188RB</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== INSIGHT ===== -->
+  <div class="panel">
+    <div class="p-top"><h3>Pola dari 9 creator ini</h3><div class="p-sub">Benang merah yang bisa langsung kamu pakai.</div></div>
+    <div class="findings">
+      <div class="finding"><span class="dot"></span><p><b>Spesialis menang, generalis kalah.</b> Semua top creator ngunci satu sub-produk / satu brand hero — kaos distro, celana formal, face wash Sombong, alat cukur Enchen, parfum LONKOOM. Bukan jualan random.</p></div>
+      <div class="finding"><span class="dot"></span><p><b>Video raja di fashion &amp; grooming;</b> di parfum, <b>live-selling</b> yang mendominasi karena "sensasi wangi" perlu dijelasin real-time.</p></div>
+      <div class="finding"><span class="dot"></span><p><b>Green market = AOV tinggi.</b> Parfum pria avg ~Rp160RB vs kaos/sabun ~Rp20–80RB. Komisi per transaksi jauh lebih gemuk — cocok kalau mau revenue naik tanpa jual ribuan unit.</p></div>
+      <div class="finding"><span class="dot"></span><p><b>Follower ≠ revenue.</b> @alvaro.nooir cuma 68RB followers tapi Rp314JT. Konsistensi live + angle konten mengalahkan jumlah followers — kabar bagus buat kamu yang lagi di 22K.</p></div>
+    </div>
+
+    <!-- ===== ACTION ===== -->
+    <div class="action">
+      <div class="p-top"><h3>Saran eksekusi buat Naufal</h3><div class="p-sub">Fokus ke yang bisa dijalanin minggu ini.</div></div>
+      <div class="steps">
+        <div class="step"><div class="sn">LANGKAH 1</div><p><b>Jangan lawan penurunan komisi pakai produk murah.</b> Kalau traffic turun, main di AOV tinggi. Uji <b>parfum pria</b> sebagai jembatan dari fashion — komisi 1 botol parfum &gt; 5 kaos.</p></div>
+        <div class="step"><div class="sn">LANGKAH 2</div><p><b>Curi format, bukan produk.</b> Contek struktur @hendydion buat outfit, lalu mulai 2–3×/minggu <b>live parfum</b> ala @parfumeid_tiktok. Fashion buat reach, parfum buat monetize.</p></div>
+        <div class="step"><div class="sn">LANGKAH 3</div><p><b>Bangun satu hero produk.</b> Pilih 1 kaos/celana andalan + 1 parfum andalan, gas sampai jadi "signature" — persis yang bikin @fit.daddie &amp; @koh.dennies meledak.</p></div>
+        <div class="step"><div class="sn">LANGKAH 4 · IDE</div><p><b>Seri "1 Outfit = 1 Wangi"</b> — tiap look fashion di-pair sama rekomendasi parfum pria. Belum banyak creator gabungin dua niche ini; kamu bisa punya angle-nya duluan.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Data: Kalodata · TikTok Shop Indonesia · 26 Jun – 25 Jul 2026 · tipe akun Mandiri.<br>
+    "Pendapatan" = GMV creator dalam kategori terkait selama 30 hari, bisa berubah kalau dibuka di tanggal berbeda. Akun brand resmi (Kahf, Romano, dll) sengaja di-skip biar isinya murni creator.
+  </footer>
+
+</div>
+</body>
+</html>
